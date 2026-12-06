@@ -4,31 +4,245 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="yGKzbEdc2XiDYBNHd3CxhptPbFtzrTvkaB-MPah92x4" />
-  <title>Mathgen</title>
+  <meta name="description" content="Logiciels libres développés par Mathgen — open-source software by Mathgen.">
+  <title>Mathgen — projets</title>
   <link rel="icon" href="https://mathgen44.github.io/MyNote/icon.png">
   <style>
-    :root { --accent: #0e7490; --bg: #fff; --text: #1f1f24; --muted: #5f6b70; color-scheme: light; }
-    @media (prefers-color-scheme: dark) { :root { --accent: #5eead4; --bg: #1b1e20; --text: #ecebf0; --muted: #9fabb0; color-scheme: dark; } }
+    :root {
+      --accent: #0e7490; --accent-soft: #e0f2f4;
+      --bg: #f7f8f9; --card: #fff; --border: #e3e7ea;
+      --text: #1f1f24; --muted: #5f6b70; color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --accent: #5eead4; --accent-soft: #163a3a;
+        --bg: #16191b; --card: #1f2326; --border: #2d3337;
+        --text: #ecebf0; --muted: #9fabb0; color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, sans-serif; }
-    main { max-width: 640px; margin: 0 auto; padding: 48px 16px; }
+    main { max-width: 1040px; margin: 0 auto; padding: 56px 20px 40px; }
     a { color: var(--accent); }
-    .app { display: flex; gap: 16px; align-items: center; margin-top: 24px; }
-    .app img { width: 64px; height: 64px; }
-    p { color: var(--muted); }
+
+    header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 2.2rem; letter-spacing: -0.02em; }
+    .lead { margin: 6px 0 0; color: var(--muted); max-width: 560px; }
+    .lang { border: 1px solid var(--border); background: var(--card); color: var(--text);
+            border-radius: 999px; padding: 6px 14px; font: inherit; font-size: .85rem; cursor: pointer; }
+    .lang:hover { border-color: var(--accent); }
+
+    h2 { margin: 44px 0 14px; font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+
+    .app { display: flex; gap: 16px; padding: 18px; background: var(--card); border: 1px solid var(--border);
+           border-radius: 14px; transition: border-color .15s, transform .15s; }
+    .app:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .icon { flex: none; width: 64px; height: 64px; border-radius: 14px; display: block; }
+    img.icon { object-fit: contain; }
+    .body { min-width: 0; display: flex; flex-direction: column; }
+    .name { font-weight: 700; font-size: 1.05rem; text-decoration: none; color: var(--text); }
+    .name:hover { color: var(--accent); }
+    .desc { margin: 4px 0 10px; color: var(--muted); font-size: .93rem; line-height: 1.5; }
+    .meta { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .78rem; }
+    .tag { padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; white-space: nowrap; }
+    .meta a { text-decoration: none; font-weight: 600; margin-left: 4px; }
+    .meta a:hover { text-decoration: underline; }
+
+    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
+    [data-en] { } /* texte bilingue géré par le script */
   </style>
 </head>
 <body>
 <main>
-  <h1>Mathgen</h1>
-  <p>Logiciels libres développés par Mathgen. / Open-source software by Mathgen.</p>
-  <div class="app">
-    <img src="https://mathgen44.github.io/MyNote/icon.png" alt="">
+  <header>
     <div>
-      <a href="MyNote/"><b>MyNote</b></a><br>
-      Prise de notes pour Windows, synchronisée avec Google Drive. / Note-taking for Windows, synced with Google Drive.
+      <h1>Mathgen</h1>
+      <p class="lead" data-fr="Logiciels libres que je développe : applications de bureau, outils pour la scène et le streaming, et services pour homelab. Tout est sous licence libre sur GitHub."
+                      data-en="Open-source software I build: desktop apps, tools for stage and streaming, and homelab services. Everything is freely licensed on GitHub."></p>
     </div>
+    <button class="lang" id="lang" type="button">English</button>
+  </header>
+
+  <!-- ───────── Assistants IA ───────── -->
+  <h2 data-fr="Assistants IA" data-en="AI assistants"></h2>
+  <div class="grid">
+    <article class="app">
+      <img class="icon" src="https://raw.githubusercontent.com/mathgen44/Claudio/HEAD/apps/desktop/src-tauri/icons/128x128@2x.png" alt="" loading="lazy">
+      <div class="body">
+        <a class="name" href="https://github.com/mathgen44/Claudio">Claudio</a>
+        <p class="desc" data-fr="Assistant personnel qui tourne sur votre PC : discute, cherche dans vos documents, agit sur vos fichiers avec votre accord, parle et écoute. Modèles locaux, sans abonnement."
+                        data-en="A personal assistant that runs on your PC: chats, searches your documents, works on your files with your consent, talks and listens. Local models, no subscription."></p>
+        <div class="meta"><span class="tag">Rust</span><span class="tag">Windows</span>
+          <a href="https://github.com/mathgen44/Claudio/releases/latest" data-fr="Télécharger" data-en="Download"></a></div>
+      </div>
+    </article>
+
+    <article class="app">
+      <svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="g-larb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+        <rect width="64" height="64" rx="14" fill="url(#g-larb)"/>
+        <line x1="32" y1="12" x2="32" y2="18" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="11" r="3" fill="#fde68a"/>
+        <rect x="15" y="18" width="34" height="27" rx="9" fill="#fff"/>
+        <circle cx="25" cy="31" r="4" fill="#4f46e5"/><circle cx="39" cy="31" r="4" fill="#4f46e5"/>
+        <path d="M26 39 q6 4 12 0" stroke="#4f46e5" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M22 45 h20 l3 8 h-26z" fill="#fff" opacity=".85"/>
+        <path d="M32 46 l-3 4 3 3 3-3z" fill="#4f46e5"/>
+      </svg>
+      <div class="body">
+        <a class="name" href="https://github.com/mathgen44/Larbinus">Larbinus</a>
+        <p class="desc" data-fr="Mini assistant IA dans un conteneur Docker, qui fait le lien entre des modèles en ligne et des modèles locaux via Ollama."
+                        data-en="A mini AI assistant in a Docker container, bridging online models and local models through Ollama."></p>
+        <div class="meta"><span class="tag">Python</span><span class="tag">Docker</span></div>
+      </div>
+    </article>
   </div>
-  <p><a href="https://github.com/mathgen44">github.com/mathgen44</a></p>
+
+  <!-- ───────── Productivité & bureau ───────── -->
+  <h2 data-fr="Productivité &amp; bureau" data-en="Productivity &amp; desktop"></h2>
+  <div class="grid">
+    <article class="app">
+      <img class="icon" src="https://mathgen44.github.io/MyNote/icon.png" alt="" loading="lazy">
+      <div class="body">
+        <a class="name" href="https://github.com/mathgen44/MyNote">MyNote</a>
+        <p class="desc" data-fr="Prise de notes libre pour Windows, organisée en carnets, sections et pages, synchronisée avec Google Drive."
+                        data-en="Free note-taking for Windows, organised in notebooks, sections and pages, synced with Google Drive."></p>
+        <div class="meta"><span class="tag">TypeScript</span><span class="tag">Windows</span>
+          <a href="MyNote/" data-fr="Site" data-en="Website"></a></div>
+      </div>
+    </article>
+
+    <article class="app">
+      <img class="icon" src="https://raw.githubusercontent.com/mathgen44/magic-wallpaper/HEAD/src-tauri/icons/128x128@2x.png" alt="" loading="lazy">
+      <div class="body">
+        <a class="name" href="https://github.com/mathgen44/magic-wallpaper">Magic Wallpaper</a>
+        <p class="desc" data-fr="Fond d'écran dynamique et entièrement configurable pour votre bureau."
+                        data-en="A dynamic, fully configurable desktop wallpaper."></p>
+        <div class="meta"><span class="tag">JavaScript</span><span class="tag">Tauri</span></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- ───────── Scène & streaming ───────── -->
+  <h2 data-fr="Scène, podcast &amp; streaming" data-en="Stage, podcast &amp; streaming"></h2>
+  <div class="grid">
+    <article class="app">
+      <img class="icon" src="https://raw.githubusercontent.com/mathgen44/projee/HEAD/src/assets/icon.png" alt="" loading="lazy">
+      <div class="body">
+        <a class="name" href="https://github.com/mathgen44/projee">Projee</a>
+        <p class="desc" data-fr="Lecteur vidéo de spectacle pour PC et Mac : conduite, bouton GO, noir garanti avant et après chaque vidéo, choix de l'écran et de la sortie son."
+                        data-en="Show video player for PC and Mac: cue list, GO button, guaranteed black before and after each clip, choice of screen and audio output."></p>
+        <div class="meta"><span class="tag">JavaScript</span><span class="tag">Windows · macOS</span>
+          <a href="https://github.com/mathgen44/projee/releases/latest" data-fr="Télécharger" data-en="Download"></a></div>
+      </div>
+    </article>
+
+    <article class="app">
+      <img class="icon" src="https://raw.githubusercontent.com/mathgen44/jinglee/HEAD/icons/icon-192.png" alt="" loading="lazy">
+      <div class="body">
+        <a class="name" href="https://github.com/mathgen44/jinglee">Jinglee</a>
+        <p class="desc" data-fr="Lecteur de jingles et de conduites sonores pour le théâtre et le podcast."
+                        data-en="Jingle and sound-cue player for theatre and podcasts."></p>
+        <div class="meta"><span class="tag">JavaScript</span></div>
+      </div>
+    </article>
+
+    <article class="app">
+      <img class="icon" src="https://raw.githubusercontent.com/mathgen44/streamee/HEAD/src-tauri/icons/128x128@2x.png" alt="" loading="lazy">
+      <div class="body">
+        <a class="name" href="https://github.com/mathgen44/streamee">Streamee</a>
+        <p class="desc" data-fr="Interface légère pour streamers : un pad de sons envoyés directement dans le micro."
+                        data-en="A lightweight streamer tool: a sound pad that plays straight into your microphone."></p>
+        <div class="meta"><span class="tag">Rust</span><span class="tag">Windows</span></div>
+      </div>
+    </article>
+
+    <article class="app">
+      <svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="g-bav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9146ff"/><stop offset="1" stop-color="#c026d3"/></linearGradient></defs>
+        <rect width="64" height="64" rx="14" fill="url(#g-bav)"/>
+        <path d="M14 16 h28 a6 6 0 0 1 6 6 v14 a6 6 0 0 1 -6 6 h-14 l-8 7 v-7 h-6 a6 6 0 0 1 -6 -6 v-14 a6 6 0 0 1 6 -6z" fill="#fff" transform="translate(2 0)"/>
+        <circle cx="24" cy="29" r="3" fill="#9146ff"/><circle cx="34" cy="29" r="3" fill="#9146ff"/><circle cx="44" cy="29" r="3" fill="#9146ff"/>
+      </svg>
+      <div class="body">
+        <a class="name" href="https://github.com/mathgen44/bavardus">Bavardus</a>
+        <p class="desc" data-fr="Bot Twitch autonome : lit le chat et interagit avec la chaîne, compatible Streamlabs, piloté depuis une interface web."
+                        data-en="An autonomous Twitch bot: reads chat and interacts with the channel, Streamlabs-compatible, driven from a web interface."></p>
+        <div class="meta"><span class="tag">Python</span><span class="tag">Docker</span></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- ───────── Homelab & serveurs ───────── -->
+  <h2 data-fr="Homelab &amp; serveurs" data-en="Homelab &amp; servers"></h2>
+  <div class="grid">
+    <article class="app">
+      <svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="g-scan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#0d9488"/></linearGradient></defs>
+        <rect width="64" height="64" rx="14" fill="url(#g-scan)"/>
+        <g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2">
+          <circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="13"/><circle cx="32" cy="32" r="6"/>
+        </g>
+        <path d="M32 32 L32 12 A20 20 0 0 1 50 24 Z" fill="#fff" fill-opacity=".35"/>
+        <line x1="32" y1="32" x2="50" y2="24" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="42" cy="20" r="2.6" fill="#fde68a"/><circle cx="22" cy="40" r="2.6" fill="#fff"/><circle cx="41" cy="43" r="2.6" fill="#fff"/>
+      </svg>
+      <div class="body">
+        <a class="name" href="https://github.com/mathgen44/homelab-scanner">Homelab Scanner</a>
+        <p class="desc" data-fr="Outil d'inventaire réseau pour homelab : découvre machines, services et conteneurs via Nmap, SSH, Docker et Proxmox."
+                        data-en="Network inventory tool for homelabs: discovers machines, services and containers via Nmap, SSH, Docker and Proxmox."></p>
+        <div class="meta"><span class="tag">JavaScript</span><span class="tag">Docker</span></div>
+      </div>
+    </article>
+
+    <article class="app">
+      <svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="g-hyt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs>
+        <rect width="64" height="64" rx="14" fill="url(#g-hyt)"/>
+        <path d="M32 11 L51 21.5 L32 32 L13 21.5Z" fill="#fff"/>
+        <path d="M13 21.5 L32 32 V53 L13 42.5Z" fill="#fff" fill-opacity=".7"/>
+        <path d="M51 21.5 L32 32 V53 L51 42.5Z" fill="#fff" fill-opacity=".45"/>
+        <g stroke="#c2410c" stroke-width="2.4" stroke-linecap="round">
+          <line x1="36" y1="38" x2="47" y2="31.9"/><line x1="36" y1="44" x2="47" y2="37.9"/>
+        </g>
+      </svg>
+      <div class="body">
+        <a class="name" href="https://github.com/mathgen44/hytale-web-manager">Hytale Web Manager</a>
+        <p class="desc" data-fr="Interface web complète pour contrôler, surveiller et administrer un serveur Hytale tournant sous Docker."
+                        data-en="A complete web interface to control, monitor and administer a Hytale server running in Docker."></p>
+        <div class="meta"><span class="tag">JavaScript</span><span class="tag">Docker</span></div>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <span data-fr="Tous mes dépôts :" data-en="All my repositories:"></span>
+    <a href="https://github.com/mathgen44">github.com/mathgen44</a>
+  </footer>
 </main>
+
+<script>
+  (function () {
+    var btn = document.getElementById('lang');
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    var lang = saved || ((navigator.language || 'fr').slice(0, 2) === 'fr' ? 'fr' : 'en');
+    function apply() {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-fr]').forEach(function (el) {
+        el.innerHTML = el.getAttribute('data-' + lang);
+      });
+      btn.textContent = lang === 'fr' ? 'English' : 'Français';
+    }
+    btn.addEventListener('click', function () {
+      lang = lang === 'fr' ? 'en' : 'fr';
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+      apply();
+    });
+    apply();
+  })();
+</script>
+<noscript><style>[data-fr]::before { content: attr(data-fr); }</style></noscript>
 </body>
 </html>
